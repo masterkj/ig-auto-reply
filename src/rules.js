@@ -8,12 +8,15 @@ export const LOG_COL = { mediaId: 2, commentId: 3, username: 4, status: 8 };
 
 const INACTIVE = new Set(['false', 'no', 'n', 'off', '0']);
 
+// Keyword separators: comma (, ، ，), semicolon (; ؛), pipe, slash, or a new line in the cell.
+const KEYWORD_SEPARATORS = /[,،，;؛|/\n]+/;
+
 // rows: values from Rules!A2:Z (row 1 is the header).
 export function parseRules(rows) {
   return rows
     .map((row, i) => {
       const [post = '', keywords = '', active = '', dm = '', ...replies] = row.map((c) => String(c ?? '').trim());
-      const words = keywords.split(',').map((k) => k.trim().toLowerCase()).filter(Boolean);
+      const words = keywords.split(KEYWORD_SEPARATORS).map((k) => k.trim().toLowerCase()).filter(Boolean);
       return {
         row: i + 2,
         post,

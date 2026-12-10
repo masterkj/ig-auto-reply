@@ -20,7 +20,7 @@ Open the Google Sheet and go to the **Rules** tab. Each row is one rule:
 | https://www.instagram.com/reel/ABC123/ | * | ☑ | | Thanks {username}! ❤️ | Appreciate you {username} 🙏 | |
 
 - **Post link**: copy it from Instagram (⋯ → Copy link). Reel links work too.
-- **Keywords**: separate them with commas. A comment that *contains* any of them matches, and capitals don't matter. Use `*`, or leave the cell empty, to match **every** comment. Add spelling variants people might type.
+- **Keywords**: separate them with a comma (`,` or `،`), a semicolon (`;` or `؛`), `|`, `/`, or a new line in the cell (**⌘ + Enter**). A comment that *contains* any of them matches, and capitals don't matter. Use `*`, or leave the cell empty, to match **every** comment. Add spelling variants people might type.
 - **Active**: untick the box to pause a rule.
 - **DM message**: sent privately to the commenter, e.g. the recipe. Leave it empty for no DM. Press **Ctrl/⌘ + Enter** inside the cell for a new line. Instagram's limits: **one DM per comment**, and only for comments **less than 7 days old**. It lands in their Requests folder if they don't follow you.
 - **Replies**: the public reply under the comment. Fill in one or more; the bot picks one at random each time so it doesn't look like spam. Aim for **3–5 variants**. Leave them all empty to send only the DM.

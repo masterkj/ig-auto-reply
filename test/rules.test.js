@@ -25,6 +25,12 @@ test('parseRules keeps active rules with a post and a reply or DM', () => {
   assert.deepEqual([rules[2].dm, rules[2].replies], ['dm only', []]);
 });
 
+test('keywords can be separated by Latin or Arabic commas, semicolons, pipes, slashes or new lines', () => {
+  const [rule] = parseRules([['p', 'ليمون، lemon, Limon؛ cheesecake;تشيز | كيك / cake\nوصفة，recipe', '', '', 'r']]);
+  assert.deepEqual(rule.keywords, ['ليمون', 'lemon', 'limon', 'cheesecake', 'تشيز', 'كيك', 'cake', 'وصفة', 'recipe']);
+  assert.equal(findRule([rule], 'بدي الوصفة').replies[0], 'r');
+});
+
 test('parsePostRef handles post, reel, username-prefixed links and media IDs', () => {
   assert.deepEqual(parsePostRef('https://www.instagram.com/p/C1a-B_2/?igsh=xyz'), { shortcode: 'C1a-B_2' });
   assert.deepEqual(parsePostRef('instagram.com/reel/XYZ123/'), { shortcode: 'XYZ123' });
