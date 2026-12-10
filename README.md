@@ -22,14 +22,14 @@ Open the Google Sheet and go to the **Rules** tab. Each row is one rule:
 - **Post link**: copy it from Instagram (⋯ → Copy link). Reel links work too.
 - **Keywords**: separate them with a comma (`,` or `،`), a semicolon (`;` or `؛`), `|`, `/`, or a new line in the cell (**⌘ + Enter**). A comment that *contains* any of them matches, and capitals don't matter. Use `*`, or leave the cell empty, to match **every** comment. Add spelling variants people might type.
 - **Active**: untick the box to pause a rule.
-- **DM message**: sent privately to the commenter, e.g. the recipe. Leave it empty for no DM. Press **Ctrl/⌘ + Enter** inside the cell for a new line. Instagram's limits: **one DM per comment**, and only for comments **less than 7 days old**. It lands in their Requests folder if they don't follow you.
+- **DM message**: sent privately to the commenter, e.g. the recipe. Leave it empty for no DM. Press **Ctrl/⌘ + Enter** inside the cell for a new line. Instagram allows **one DM per comment**, and only for comments **less than 7 days old**. So on a row with a DM message, comments older than 7 days are **skipped completely**: no DM and no public reply. It lands in their Requests folder if they don't follow you.
 - **Replies**: the public reply under the comment. Fill in one or more; the bot picks one at random each time so it doesn't look like spam. Aim for **3–5 variants**. Leave them all empty to send only the DM.
 - `{username}` turns into `@theirname` in both the DM and the replies.
 - **Order matters**: the bot checks rules from top to bottom and uses the first match. Put specific keyword rules **above** the `*` catch-all for the same post.
 
 Things to know:
 - Each person gets **at most one reply per post**, even if they comment several times.
-- When you add a rule for an older post, the bot **also replies to comments that are already there**, not just new ones.
+- When you add a rule for an older post, the bot also handles comments that are already there. Rows with a DM message only answer comments from the last 7 days; rows without a DM reply to older comments too.
 - Changes are picked up on the next run, within about 15 minutes.
 - The **Log** tab shows every comment the bot handled. Don't delete rows from it. The bot uses it to remember who it already replied to.
 

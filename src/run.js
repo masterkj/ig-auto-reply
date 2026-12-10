@@ -75,6 +75,8 @@ async function main() {
 
       const rule = findRule(postRules, comment.text);
       if (!rule) continue;
+      // A rule with a DM promises one, so skip comments older than Instagram's 7-day DM window.
+      if (rule.dm && !canDm(comment)) continue;
 
       const userKey = `${mediaId}:${comment.username}`;
       let reply = '';
@@ -91,20 +93,15 @@ async function main() {
         reply = buildReply(rule, comment.username);
         dm = rule.dm ? fillTemplate(rule.dm, comment.username) : '';
 
-        // Each action: [label, text, send]. A DM is only possible within 7 days of the comment.
+        // Each action: [label, text, send].
         const actions = [];
         if (reply) actions.push(['reply', reply, () => ig.reply(comment.id, reply)]);
-        const notes = [];
-        if (dm && canDm(comment)) actions.push(['dm', dm, () => ig.privateReply(me.id, comment.id, dm)]);
-        else if (dm) {
-          notes.push('dm skipped: comment older than 7 days');
-          dm = '';
-        }
+        if (dm) actions.push(['dm', dm, () => ig.privateReply(me.id, comment.id, dm)]);
 
         if (dryRun) {
           status = 'replied';
-          const what = actions.map(([label, text]) => `${label}: "${text}"`).join(' + ') || 'nothing';
-          console.log(`[dry run] @${comment.username}: "${comment.text}" -> ${what} (rule row ${rule.row})${notes.length ? ` [${notes}]` : ''}`);
+          const what = actions.map(([label, text]) => `${label}: "${text}"`).join(' + ');
+          console.log(`[dry run] @${comment.username}: "${comment.text}" -> ${what} (rule row ${rule.row})`);
         } else {
           let succeeded = 0;
           const errors = [];
@@ -121,8 +118,8 @@ async function main() {
           // Rate-limited before anything was sent: leave the comment for the next run.
           if (stopReason && succeeded === 0) break scan;
 
-          if (errors.length === 0) status = notes.length ? `replied (${notes})` : 'replied';
-          else status = `${succeeded > 0 ? 'partial' : 'error'}: ${[...errors, ...notes].join('; ')}`;
+          if (errors.length === 0) status = 'replied';
+          else status = `${succeeded > 0 ? 'partial' : 'error'}: ${errors.join('; ')}`;
           const log = succeeded > 0 ? console.log : console.error;
           log(`@${comment.username} (rule row ${rule.row}): ${status}`);
         }
