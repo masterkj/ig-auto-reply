@@ -2,7 +2,7 @@ name: Instagram auto-reply
 
 on:
   schedule:
-    - cron: '*/15 * * * *' # GitHub may delay scheduled runs by a few minutes
+    - cron: '*/30 * * * *' # every 30 min fits the 2,000 free minutes of a private repo; GitHub may delay runs
   workflow_dispatch:
     inputs:
       dry_run:
