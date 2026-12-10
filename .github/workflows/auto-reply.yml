@@ -1,0 +1,36 @@
+name: Instagram auto-reply
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # GitHub may delay scheduled runs by a few minutes
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (show matches, post nothing)'
+        type: boolean
+        default: false
+
+# Never run two passes at once, or the same comment could get two replies.
+concurrency:
+  group: auto-reply
+  cancel-in-progress: false
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node src/run.js ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          MAX_REPLIES_PER_RUN: ${{ vars.MAX_REPLIES_PER_RUN }}
+          MIN_DELAY_SECONDS: ${{ vars.MIN_DELAY_SECONDS }}
+          MAX_DELAY_SECONDS: ${{ vars.MAX_DELAY_SECONDS }}

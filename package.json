@@ -1,0 +1,19 @@
+{
+  "name": "ig-auto-reply",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auto-reply to Instagram comments using rules from a Google Sheet",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node src/run.js",
+    "dry-run": "node src/run.js --dry-run",
+    "setup-sheet": "node src/setup-sheet.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.4.0"
+  }
+}
