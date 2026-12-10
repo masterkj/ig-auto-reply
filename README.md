@@ -1,9 +1,9 @@
 # Instagram Auto-Reply
 
-Replies to comments on your Instagram posts automatically. The rules are kept in a **Google Sheet**, so you can change them without touching code. The bot runs for free on **GitHub Actions** every 30 minutes.
+Replies to comments on your Instagram posts automatically. The rules are kept in a **Google Sheet**, so you can change them without touching code. The bot runs for free on **GitHub Actions** every 15 minutes.
 
 ```
-Google Sheet (Rules) ──▶ bot (every 30 min) ──▶ Instagram: reply to new comments
+Google Sheet (Rules) ──▶ bot (every 15 min) ──▶ Instagram: reply to new comments
                                  │
                                  └──▶ Google Sheet (Log): who got which reply
 ```
@@ -30,7 +30,7 @@ Open the Google Sheet and go to the **Rules** tab. Each row is one rule:
 Things to know:
 - Each person gets **at most one reply per post**, even if they comment several times.
 - When you add a rule for an older post, the bot **also replies to comments that are already there**, not just new ones.
-- Changes are picked up on the next run, within about 30 minutes.
+- Changes are picked up on the next run, within about 15 minutes.
 - The **Log** tab shows every comment the bot handled. Don't delete rows from it. The bot uses it to remember who it already replied to.
 
 ---
@@ -85,7 +85,7 @@ For `GOOGLE_SERVICE_ACCOUNT_JSON` in `.env`, paste the whole key file on one lin
 
 **Public or private repo?** Scheduled runs use GitHub Actions minutes:
 - **Public repo**: unlimited free minutes. Your secrets and the Google Sheet stay private; only the code is visible. GitHub pauses scheduled workflows after 60 days with no commits, but it emails you first and you can re-enable them with one click.
-- **Private repo** (current setup): 2,000 free minutes a month. The schedule is every 30 minutes (about 1,450 minutes). Running every 15 minutes would use about 2,900, which is over the limit. Very busy days, with long runs that reply a lot, use more minutes; check **Settings → Billing** if you get a viral post.
+- **Private repo**: 2,000 free minutes a month. Running every 15 minutes uses about 2,900, which is **over the limit**, so change the cron in `.github/workflows/auto-reply.yml` to `*/30 * * * *` (about 1,450 minutes).
 
 ---
 
@@ -98,7 +98,7 @@ To stay clear of Instagram's spam detection, the bot paces itself. You can set t
 | `MAX_REPLIES_PER_RUN` | 25 | Replies per run; the rest wait for the next run |
 | `MIN_DELAY_SECONDS` / `MAX_DELAY_SECONDS` | 10 / 20 | Random pause between replies |
 
-With the defaults and a 30-minute schedule, that's about **50 replies an hour**, so 2,000 comments take about 40 hours. Raising `MAX_REPLIES_PER_RUN` (e.g. to 50) doubles that. Speed it up gradually if you need to. Bursts of near-identical replies are what get accounts restricted. Keep `MAX_REPLIES_PER_RUN × MAX_DELAY_SECONDS` under about 13 minutes, because each run times out at 14.
+With the defaults and a 15-minute schedule, that's about **100 replies an hour**, so 2,000 comments take about 20 hours. Speed it up gradually if you need to. Bursts of near-identical replies are what get accounts restricted. Keep `MAX_REPLIES_PER_RUN × MAX_DELAY_SECONDS` under about 13 minutes, because each run times out at 14.
 
 If Instagram rate-limits the bot, it stops that run and continues on the next one.
 
@@ -112,7 +112,7 @@ src/rules.js          rule parsing and matching (pure, unit tested)
 src/instagram.js      Instagram API client (Unified Login, graph.facebook.com)
 src/sheets.js         Google Sheets client
 src/setup-sheet.js    creates Rules/Log tabs
-.github/workflows/    auto-reply (every 30 min)
+.github/workflows/    auto-reply (every 15 min)
 ```
 
 Run the tests with `npm test`.
